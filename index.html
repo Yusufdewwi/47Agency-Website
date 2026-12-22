@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>47 Agency | Digital Marketing &amp; Software Development</title>
+  <meta name="description"
+    content="47 Agency is an Istanbul-based digital agency providing strategic digital marketing, custom software development, and AI solutions for businesses worldwide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* Keep AR & TR navbar identical in order, centering & size to EN */
+    html[lang="ar"] .hdr-in,
+    html[lang="tr"] .hdr-in {
+      direction: ltr;
+    }
+
+    html[lang="ar"] .nav,
+    html[lang="tr"] .nav {
+      margin: 0 auto;
+      gap: clamp(16px, 2.2vw, 36px);
+    }
+
+    html[lang="ar"] .nav button {
+      font-size: 12.5px;
+      letter-spacing: 0;
+    }
+
+    html[lang="tr"] .nav button {
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+    }
+
+    /* Keep English brand text & language toggle in exact EN font & size */
+    html[lang="ar"] .logo-txt {
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+    }
+
+    html[lang="ar"] .lang-opt {
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    /* Match AR label font sizes to exact EN sizes */
+    html[lang="ar"] .preloader-tag {
+      font-size: 1.05rem;
+    }
+
+    html[lang="ar"] .contact-btn {
+      font-size: 11.5px;
+    }
+
+    html[lang="ar"] .eyebrow {
+      font-size: 11.5px;
+    }
+
+    html[lang="ar"] .filter-pill {
+      font-size: 11.5px;
+    }
+
+    html[lang="ar"] .project-meta {
+      font-size: 10.5px;
+    }
+
+    html[lang="ar"] .contact-card-box .btn-light.btn-dark {
+      font-size: 12px;
+    }
+
+    html[lang="ar"] .field label {
+      font-size: 11px;
+    }
+
+    html[lang="ar"] .foot h4 {
+      font-size: 11px;
+    }
+
+    /* Giant FORTY SEVEN wordmarks (Home Hero & Footer): identical to EN in AR & TR */
+    html[lang="ar"] .hero-word-mask,
+    html[lang="tr"] .hero-word-mask {
+      display: block !important;
+      direction: ltr;
+    }
+
+    html[lang="ar"] .hero-word,
+    html[lang="tr"] .hero-word {
+      font-family: var(--font-en);
+      font-size: clamp(3.1rem, 13.8vw, 11.8rem);
+      font-weight: 300;
+      line-height: 1.03;
+      letter-spacing: -0.075em;
+      text-transform: uppercase;
+    }
+
+    html[lang="ar"] .foot-word,
+    html[lang="tr"] .foot-word {
+      display: block !important;
+      direction: ltr;
+      font-family: var(--font-en);
+      font-size: clamp(2.8rem, 15.2vw, 12.8rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.075em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* Fix copyright order in AR & TR */
+    html[lang="ar"] #copyYear,
+    html[lang="tr"] #copyYear {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    html[lang="ar"] .marquee {
+      direction: ltr;
+    }
+  </style>
+
+</head>
+
+<body>
+  <div class="progress" id="scrollProgress"></div>
+
+  <!-- Preloader Curtain -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <img class="preloader-mark" src="assets/logo.png" alt="47 Agency" />
+    <div class="preloader-row">
+      <div class="preloader-num" id="preNum">00</div>
+      <div class="preloader-tag" data-i18n="preloaderTag">STRATEGY · TECHNOLOGY · GROWTH</div>
+    </div>
+    <div class="preloader-track">
+      <div class="preloader-fill" id="preFill"></div>
+    </div>
+  </div>
+
+  <!-- Adaptive Header -->
+  <header class="hdr" id="siteHdr">
+    <div class="hdr-in">
+      <button type="button" class="logo" dir="ltr" data-nav="home" aria-label="47 Agency Home"> <img
+          src="assets/logo.png" alt="47 Agency" />
+        <span class="logo-txt">AGENCY</span>
+      </button>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button type="button" data-nav="home" data-i18n="navHome">Home</button>
+        <button type="button" data-nav="about" data-i18n="navAbout">About</button>
+        <button type="button" data-nav="services" data-i18n="navServices">Services</button>
+        <button type="button" data-nav="work" data-i18n="navWork">Our Work</button>
+        <button type="button" data-nav="process" data-i18n="navProcess">Process</button>
+        <button type="button" data-nav="insights" data-i18n="navInsights">Insights</button>
+      </nav>
+
+      <div class="hdr-cta">
+        <div class="lang-group" role="group" aria-label="Language selector">
+          <button type="button" class="lang-opt active" data-lang="en">EN</button>
+          <button type="button" class="lang-opt" data-lang="ar">AR</button>
+          <button type="button" class="lang-opt" data-lang="tr">TR</button>
+        </div>
+        <button type="button" class="contact-btn" id="openModalBtn" data-i18n="ctaStart">Start a Project</button>
+        <button type="button" class="mob-toggle" id="mobOpen" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mob-drawer" id="mobDrawer">
+    <button type="button" class="modal-close" id="mobClose" aria-label="Close">×</button>
+    <button type="button" class="m-link" data-nav="home" data-i18n="navHome">Home</button>
+    <button type="button" class="m-link" data-nav="about" data-i18n="navAbout">About</button>
+    <button type="button" class="m-link" data-nav="services" data-i18n="navServices">Services</button>
+    <button type="button" class="m-link" data-nav="work" data-i18n="navWork">Our Work</button>
+    <button type="button" class="m-link" data-nav="process" data-i18n="navProcess">Process</button>
+    <button type="button" class="m-link" data-nav="insights" data-i18n="navInsights">Insights</button>
+    <button type="button" class="contact-btn" id="mobContactBtn" data-i18n="ctaStart">Start a Project</button>
+  </div>
+
+  <!-- ===================== HOME VIEW ===================== -->
+  <main class="view active" id="view-home">
+    <!-- Section 01 — Hero -->
+    <section class="inset-dark fluted hero-card is-ready" id="top">
+      <div class="hero-copy">
+        <h1 class="hero-h1" data-i18n="heroH1">Digital Growth, Software &amp; AI Solutions Built for Business</h1>
+        <p class="hero-sub" data-i18n="heroSub">We help businesses grow through strategic digital marketing,
+          performance-driven advertising, custom software development, and AI-powered solutions. From building your
+          digital presence to improving business operations, we create solutions that move your business forward.</p>
+        <div class="btn-row">
+          <button type="button" class="btn-light" data-open-contact="true">
+            <span class="pill" aria-hidden="true"></span>
+            <span data-i18n="ctaStart">Start a Project</span>
+          </button>
+          <button type="button" class="btn-ghost" data-nav="services" data-i18n="heroSecCta">Explore Our
+            Services</button>
+        </div>
+      </div>
+
+      <div class="hero-word-mask" aria-hidden="true">
+        <div class="hero-word">
+          <span class="ch purple" style="--i:0">F</span>
+          <span class="ch purple" style="--i:1">O</span>
+          <span class="ch purple" style="--i:2">R</span>
+          <span class="ch purple" style="--i:3">T</span>
+          <span class="ch purple" style="--i:4">Y</span>
+          <span class="ch" style="--i:5">&nbsp;</span>
+          <span class="ch" style="--i:6">S</span>
+          <span class="ch" style="--i:7">E</span>
+          <span class="ch" style="--i:8">V</span>
+          <span class="ch" style="--i:9">E</span>
+          <span class="ch" style="--i:10">N</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02 — Who We Are -->
+    <section class="band-light" id="about" data-reveal>
+      <div class="band-inner">
+        <div class="split-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="whoEye">Who We Are</span></div>
+            <h2 class="sec-h2" data-i18n="whoH2">One Agency. Three Areas of Expertise</h2>
+          </div>
+          <p class="sec-lead" data-i18n="whoSub">We bring digital marketing, software development, and AI solutions
+            together to help businesses attract customers, improve operations, and build for long-term growth.</p>
+        </div>
+        <div class="grid-4" id="whoCards"></div>
+      </div>
+    </section>
+
+    <!-- Section 03 — Platforms & Technologies -->
+    <section class="inset-dark fluted" data-reveal>
+      <div class="split-head" style="margin-bottom: 10px;">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="platEye">Platforms &amp;
+              Technologies</span></div>
+          <h2 class="sec-h2" data-i18n="platH2">Built for Modern Businesses</h2>
+        </div>
+        <p class="sec-lead" data-i18n="platSub">Marketing platforms and modern technologies selected around your
+          business objectives.</p>
+      </div>
+      <div class="mq-label" data-i18n="mktPlatformsLabel">Marketing Platforms</div>
+      <div class="marquee">
+        <div class="marquee-track">
+          <span class="mq-item">Meta Ads</span><span class="mq-item">Google Ads</span><span class="mq-item">TikTok
+            Ads</span><span class="mq-item">LinkedIn Ads</span><span class="mq-item">Snapchat Ads</span><span
+            class="mq-item">Google Analytics</span>
+          <span class="mq-item">Meta Ads</span><span class="mq-item">Google Ads</span><span class="mq-item">TikTok
+            Ads</span><span class="mq-item">LinkedIn Ads</span><span class="mq-item">Snapchat Ads</span><span
+            class="mq-item">Google Analytics</span>
+        </div>
+      </div>
+      <div class="mq-label" data-i18n="techStackLabel">Technology Stack</div>
+      <div class="marquee">
+        <div class="marquee-track" style="animation-direction: reverse;">
+          <span class="mq-item">React</span><span class="mq-item">TypeScript</span><span
+            class="mq-item">Node.js</span><span class="mq-item">PostgreSQL</span><span
+            class="mq-item">Firebase</span><span class="mq-item">Redis</span><span class="mq-item">Docker</span>
+          <span class="mq-item">React</span><span class="mq-item">TypeScript</span><span
+            class="mq-item">Node.js</span><span class="mq-item">PostgreSQL</span><span
+            class="mq-item">Firebase</span><span class="mq-item">Redis</span><span class="mq-item">Docker</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04 — Brand Statement -->
+    <section class="band-light" data-reveal>
+      <div class="band-inner">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="stmtEye">Our Approach</span></div>
+        <p class="big-statement" data-i18n="stmtH2">Strategy, Technology &amp; Growth. All Under One Roof</p>
+      </div>
+    </section>
+
+    <!-- Section 05 — Our Services -->
+    <section class="band-light" style="padding-top: 0;" id="services" data-reveal>
+      <div class="band-inner">
+        <div class="split-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="svcEye">Our Services</span></div>
+            <h2 class="sec-h2" data-i18n="svcH2">Three Divisions. One Agency</h2>
+          </div>
+          <button type="button" class="btn-ghost btn-ghost-dark" data-nav="services" data-i18n="viewAllSvc">View All
+            Services</button>
+        </div>
+        <div id="homeServiceRows"></div>
+      </div>
+    </section>
+
+    <!-- Section 06 — Digital Solutions -->
+    <section class="inset-dark fluted" data-reveal>
+      <div class="split-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="solEye">Digital Solutions</span></div>
+          <h2 class="sec-h2" data-i18n="solH2">Solutions That Drive Business Growth</h2>
+        </div>
+        <button type="button" class="btn-light" data-nav="work">
+          <span class="pill" aria-hidden="true"></span>
+          <span data-i18n="exploreWork">Explore Our Work</span>
+        </button>
+      </div>
+      <div class="grid-3" id="solutionCards"></div>
+    </section>
+
+    <!-- Section 07 — Connected Operating Approach -->
+    <section class="band-light" data-reveal>
+      <div class="band-inner">
+        <div class="split-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="appEye">Our Approach</span></div>
+            <h2 class="sec-h2" data-i18n="appH2">Explore Our Areas of Expertise</h2>
+          </div>
+          <div class="filter-bar" id="approachTabs" style="margin: 0;"></div>
+        </div>
+        <div class="approach-stage" id="approachStage"></div>
+      </div>
+    </section>
+
+    <!-- Section 08 — Selected Work -->
+    <section class="inset-dark fluted" id="work" data-reveal>
+      <div class="split-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="workEye">47 LAB · Selected Work</span>
+          </div>
+          <h2 class="sec-h2" data-i18n="workH2">Selected Projects &amp; Creative Work</h2>
+          <p class="sec-lead" style="margin-top: 10px;" data-i18n="workSub">Explore a selection of digital projects,
+            creative concepts, marketing campaigns, and software solutions developed by 47 Agency.</p>
+        </div>
+        <button type="button" class="btn-ghost" data-nav="work" data-i18n="exploreLab">Explore 47 LAB</button>
+      </div>
+      <div class="filter-bar" id="homeFilters"></div>
+      <div class="grid-3" id="homeWorkGrid"></div>
+    </section>
+
+    <!-- Section 09 — Industries -->
+    <section class="band-light" data-reveal>
+      <div class="band-inner">
+        <div class="split-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="indEye">Industries</span></div>
+            <h2 class="sec-h2" data-i18n="indH2">Industries We Help Grow</h2>
+          </div>
+          <p class="sec-lead" data-i18n="indSub">We work with businesses across different industries, developing
+            marketing strategies and digital solutions tailored to their commercial goals.</p>
+        </div>
+        <div class="grid-3" id="industryCards"></div>
+      </div>
+    </section>
+
+    <!-- Section 10 — Execution Method -->
+    <section class="inset-dark" id="process" data-reveal>
+      <div class="split-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="methEye">The 47 Method</span></div>
+          <h2 class="sec-h2" data-i18n="methH2">Four Phases. One Clear Direction</h2>
+        </div>
+        <button type="button" class="btn-ghost" data-nav="process" data-i18n="exploreProc">Explore Our Process</button>
+      </div>
+      <div id="homeProcessRows"></div>
+    </section>
+
+    <!-- Section 11 — Global Reach -->
+    <section class="band-light" style="padding: clamp(48px, 6vw, 84px) 0;" data-reveal>
+      <div class="band-inner"
+        style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px;">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="reachEye">47 Agency · Global
+              Reach</span></div>
+          <h2 class="sec-h2" data-i18n="reachH2">Building Digital Growth Without Borders</h2>
+          <p class="sec-lead" style="margin-top: 10px;" data-i18n="reachSub">Based in Istanbul, we work with businesses
+            across the Middle East, the Gulf region, and international markets.</p>
+        </div>
+        <button type="button" class="btn-light btn-dark" data-open-contact="true">
+          <span class="pill" aria-hidden="true"></span>
+          <span data-i18n="ctaStart">Start a Project</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 12 — Insights -->
+    <section class="band-light" style="padding-top: 0;" id="insights" data-reveal>
+      <div class="band-inner">
+        <div class="split-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="insEye">47 Insights</span></div>
+            <h2 class="sec-h2" data-i18n="insH2">Insights on Digital Growth &amp; Technology</h2>
+            <p class="sec-lead" style="margin-top: 10px;" data-i18n="insSub">Explore practical insights, strategies, and
+              perspectives on digital marketing, software development, and AI-powered business solutions.</p>
+          </div>
+          <button type="button" class="btn-ghost btn-ghost-dark" data-nav="insights" data-i18n="browseIns">Browse All
+            Insights</button>
+        </div>
+        <div class="grid-3" id="homeInsightCards"></div>
+      </div>
+    </section>
+
+    <!-- Section 13 — FAQs -->
+    <section class="inset-dark fluted" id="faq" data-reveal>
+      <div class="faq-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="faqEye">Frequently Asked
+              Questions</span></div>
+          <h2 class="sec-h2" data-i18n="faqH2">Questions We Hear Before Every Project</h2>
+          <div class="btn-row" style="margin-top:26px;">
+            <button type="button" class="btn-light" data-open-contact="true">
+              <span class="pill" aria-hidden="true"></span>
+              <span data-i18n="faqCta">Ask Us a Question</span>
+            </button>
+          </div>
+        </div>
+        <div id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- Section 14 — Contact (31 Agency split panel) -->
+    <section class="contact-panel" id="contact" data-reveal>
+      <div class="contact-grid">
+        <div>
+          <h2 class="contact-h2" data-i18n="cntH2">Let's Talk About Your Next Project</h2>
+          <p class="sec-lead" style="margin-top:16px; max-width:46ch;" data-i18n="cntSub">Tell us about your business,
+            goals, and challenges. Let's explore how we can help.</p>
+          <div class="contact-big-links">
+            <a href="mailto:info@47agency.site">info@47agency.site</a>
+            <div class="c-loc" data-i18n="valLocation">Istanbul, Türkiye</div>
+          </div>
+        </div>
+        <div class="contact-card-box">
+          <form class="form-grid" id="inlineForm"></form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== ABOUT VIEW ===================== -->
+  <section class="view sub-spacer" id="view-about">
+    <div class="inset-dark fluted sub-banner"
+      style="min-height: 240px; padding: 48px 36px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+      <h1 class="hero-h1"
+        style="opacity: 1; transform: none; color: #ffffff; font-size: clamp(2.2rem, 4.2vw, 3.4rem); font-weight: 300; letter-spacing: -0.025em; line-height: 1.15; margin: 0 0 18px;">
+        About 47 Agency</h1>
+      <p class="hero-sub" data-i18n="abtSub"
+        style="opacity: 1; transform: none; color: #a9a9b3; font-size: 15px; line-height: 1.7; max-width: 60ch; margin: 0 auto 12px;">
+        47 Agency is a digital marketing and software development agency helping businesses strengthen their digital
+        presence, reach new customers, and improve operations through strategic marketing, custom software, and
+        AI-powered solutions.</p>
+      <p class="hero-sub" data-i18n="abtSub2"
+        style="opacity: 1; transform: none; color: #a9a9b3; font-size: 15px; line-height: 1.7; max-width: 60ch; margin: 0 auto;">
+        Based in Istanbul, we combine creative thinking, strategic planning, and technical expertise to build practical
+        solutions for regional and international businesses.</p>
+    </div>
+
+    <div class="band-light" style="padding: 40px 0 60px;">
+      <div class="band-inner">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="abtExpEye">Our Expertise</span></div>
+        <div class="grid-3" id="aboutPillars"></div>
+      </div>
+    </div>
+    <div class="inset-dark fluted">
+      <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="abtPhiEye">Our Philosophy</span></div>
+      <h2 class="sec-h2" data-i18n="abtPhiH2">Technology and marketing should work together.</h2>
+      <p class="sec-lead" style="margin-top:14px;" data-i18n="abtPhiSub">We believe that effective digital solutions
+        start with understanding the business, identifying its challenges, and building the right strategy for long-term
+        growth.</p>
+    </div>
+
+    <div class="band-light">
+      <div class="band-inner">
+        <div class="split-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="whyEye">Why 47 Agency</span></div>
+            <h2 class="sec-h2" data-i18n="whyH2">Built Around Your Business</h2>
+          </div>
+          <p class="sec-lead" data-i18n="whySub">We combine marketing strategy, creative execution, and software
+            development to build solutions around your business objectives.</p>
+        </div>
+        <div class="grid-5" id="whyCards"></div>
+      </div>
+    </div>
+
+    <div class="inset-dark fluted">
+      <h2 class="sec-h2" data-i18n="abtClose">Based in Istanbul. Working With Businesses Worldwide</h2>
+      <div class="btn-row" style="margin-top:26px;">
+        <button type="button" class="btn-light" data-open-contact="true"><span class="pill"></span><span
+            data-i18n="ctaStart">Start a Project</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICES VIEW ===================== -->
+  <section class="view sub-spacer" id="view-services">
+    <div class="inset-light fluted-light sub-banner">
+      <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="spEye">47 Agency · Services</span></div>
+      <h1 class="sec-h2" style="font-size:clamp(2.2rem,4.4vw,3.6rem);" data-i18n="spH1">Three Divisions. One Agency</h1>
+      <p class="sec-lead" style="margin-top:12px;" data-i18n="spSub">From customer acquisition to custom software and
+        intelligent automation, our services are designed to help businesses grow and operate more effectively.</p>
+    </div>
+    <div id="servicesDivisionsContainer"></div>
+  </section>
+
+  <!-- ===================== OUR WORK / 47 LAB VIEW ===================== -->
+  <section class="view sub-spacer" id="view-work">
+    <div class="inset-dark fluted sub-banner" style="min-height: 360px;">
+      <h1 class="hero-h1" data-i18n="labH1" style="opacity: 1; transform: none; color: #ffffff; margin-bottom: 14px;">
+        Ideas Into Digital Experiences</h1>
+      <p class="hero-sub" data-i18n="labSub"
+        style="opacity: 1; transform: none; color: #a9a9b3; margin-top: 0; margin-bottom: 28px;">A collection of
+        selected projects, creative concepts, marketing campaigns,
+        and digital solutions developed by 47 Agency.</p>
+      <div class="filter-bar" id="workFilters" style="margin: 0;"></div>
+    </div>
+    <div class="band-light">
+      <div class="band-inner">
+        <div class="grid-3" id="workPageGrid"></div>
+      </div>
+    </div>
+  </section>
+  <!-- ===================== PROCESS VIEW ===================== -->
+  <section class="view sub-spacer" id="view-process">
+    <div class="band-light" style="padding: 40px 0 28px;">
+      <div class="band-inner split-head"
+        style="margin:0 auto; padding: 0 clamp(24px, 4.5vw, 64px); box-sizing: border-box;">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="prEye">Our Process</span></div>
+          <h1 class="sec-h2" style="font-size:clamp(2.2rem,4.2vw,3.4rem);" data-i18n="prH1">Four Phases. One Clear
+            Direction</h1>
+        </div>
+        <p class="sec-lead" data-i18n="prSub">Every project starts with understanding the business. Our process combines
+          research, strategic planning, execution, and continuous optimization to deliver solutions aligned with your
+          objectives.</p>
+      </div>
+    </div>
+    <div class="inset-dark fluted" style="text-align:center;">
+      <img src="assets/logo.png" alt="47 Emblem" style="width:140px; margin:0 auto 22px; mix-blend-mode: screen;" />
+      <h2 class="sec-h2" data-i18n="prStmt">From Understanding Your Needs to Delivering Solutions</h2>
+    </div>
+    <div class="inset-dark">
+      <div id="processPageRows"></div>
+      <div class="btn-row" style="margin-top: 32px;">
+        <button type="button" class="btn-light" data-open-contact="true"><span class="pill"></span><span
+            data-i18n="startYourProj">Start Your Project</span></button>
+      </div>
+    </div>
+  </section>
+  <!-- ===================== INSIGHTS VIEW ===================== -->
+  <section class="view sub-spacer" id="view-insights">
+    <div class="inset-light fluted-light sub-banner">
+      <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="inEye">47 Insights</span></div>
+      <h1 class="sec-h2" style="font-size:clamp(2.2rem,4.4vw,3.5rem);" data-i18n="inH1">Digital Growth, Technology &amp;
+        Business Insights</h1>
+      <p class="sec-lead" style="margin-top:12px;" data-i18n="inSub">Practical perspectives on digital marketing,
+        software development, AI, and the strategies shaping modern businesses.</p>
+    </div>
+    <div class="inset-dark fluted" id="insightsFeatured"></div>
+    <div class="band-light">
+      <div class="band-inner">
+        <div class="grid-2" id="insightsAdditional"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GLOBAL FOOTER (31 Agency layout) ===================== -->
+  <footer class="foot">
+    <div class="foot-top">
+      <div>
+        <img src="assets/logo.png" alt="47 Agency"
+          style="width:auto; height:52px; object-fit:contain; mix-blend-mode:lighten; margin-bottom:20px;" />
+        <h3 class="foot-title" data-i18n="ftH3">Let's build what's next</h3>
+        <p style="margin-bottom:14px;"><a href="mailto:info@47agency.site"
+            style="color:var(--ember-4); font-size:1.05rem; font-weight:500;">info@47agency.site</a></p>
+        <p style="color:var(--grey); font-size:0.9rem; max-width:44ch; line-height:1.65;" data-i18n="ftDesc">47 Agency
+          helps businesses grow through strategic digital marketing, custom software development, and AI-powered
+          solutions.</p>
+        <p style="margin-top:12px; color:#7d7d89; font-size:0.84rem;" data-i18n="valLocation">Istanbul, Türkiye</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4 data-i18n="ftPages">Pages</h4>
+          <ul>
+            <li><button type="button" data-nav="about" data-i18n="navAbout">About</button></li>
+            <li><button type="button" data-nav="services" data-i18n="navServices">Services</button></li>
+            <li><button type="button" data-nav="work" data-i18n="navWork">Our Work</button></li>
+            <li><button type="button" data-nav="process" data-i18n="navProcess">Process</button></li>
+            <li><button type="button" data-nav="insights" data-i18n="navInsights">Insights</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="ftCap">Capabilities</h4>
+          <ul>
+            <li><button type="button" data-nav="services" data-i18n="divMarketing">Digital Marketing</button></li>
+            <li><button type="button" data-nav="services" data-i18n="capPaidAds">Paid Advertising</button></li>
+            <li><button type="button" data-nav="services" data-i18n="capSeo">SEO &amp; Analytics</button></li>
+            <li><button type="button" data-nav="services" data-i18n="divSoftware">Software Development</button></li>
+            <li><button type="button" data-nav="services" data-i18n="divAI">AI Solutions</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="ftFollow">Follow</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span id="copyYear">© 2026 47 Agency. All rights reserved.</span>
+      <span data-i18n="ftBrandLine">Strategy, Technology &amp; Growth. All Under One Roof</span>
+    </div>
+    <div class="foot-word" aria-hidden="true">FORTY SEVEN</div>
+  </footer>
+
+  <!-- Contact Modal -->
+  <div class="modal-overlay" id="contactModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <div class="modal-left fluted">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span>47 Agency</span></div>
+        <h2 id="modalTitle" class="sec-h2" style="font-size:2rem;" data-i18n="cntH2">Let's Talk About Your Next Project
+        </h2>
+        <p style="margin-top:12px; color:var(--grey); font-size:0.88rem;" data-i18n="modSub">Tell us about your
+          business, goals, and challenges. Our team will review your inquiry and discuss how we can help.</p>
+        <div style="margin-top:26px;">
+          <div class="info-row">
+            <div class="info-label" data-i18n="lblEmail">Email</div><a
+              href="mailto:info@47agency.site">info@47agency.site</a>
+          </div>
+          <div class="info-row" style="border:none;">
+            <div class="info-label" data-i18n="lblLocation">Location</div>
+            <div data-i18n="valLocation">Istanbul, Türkiye</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-right">
+        <h3 style="font-size:1.2rem; font-weight:600; margin-bottom:14px;" data-i18n="ctaStart">Start a Project</h3>
+        <form class="form-grid" id="modalForm"></form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js?v=3"></script>
+</body>
+
+</html>
